@@ -30,9 +30,9 @@
 
 // #define USING_CHASSIS
 // #define USING_TURRET
-// #define USING_AGITATOR
+#define USING_AGITATOR
 // #define USING_HERO_AGITATOR
-#define USING_FLYWHEEL
+// #define USING_FLYWHEEL
 // #define USING_TWO_FLYWHEEL  // with USING_FLYWHEEL: test two flywheels instead of three
 // #define USING_SIX_FLYWHEEL  // with USING_FLYWHEEL: test six flywheels instead of three
 
