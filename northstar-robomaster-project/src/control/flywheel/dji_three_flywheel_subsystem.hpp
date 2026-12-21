@@ -33,13 +33,19 @@ public:
      * @param[in] rightMotorId CAN ID of the right flywheel motor.
      * @param[in] downMotorId CAN ID of the lower flywheel motor.
      * @param[in] canBus The CAN bus all three motors are on.
+     * @param[in] leftInverted Whether the left motor's direction is reversed.
+     * @param[in] rightInverted Whether the right motor's direction is reversed.
+     * @param[in] downInverted Whether the lower motor's direction is reversed.
      */
     DJIThreeFlywheelSubsystem(
         tap::Drivers *drivers,
         tap::motor::MotorId leftMotorId,
         tap::motor::MotorId rightMotorId,
         tap::motor::MotorId downMotorId,
-        tap::can::CanBus canBus);
+        tap::can::CanBus canBus,
+        bool leftInverted = true,
+        bool rightInverted = true,
+        bool downInverted = true);
 
     /// Initializes all three motors. Must be called before the flywheels can be commanded.
     void initialize() override;
@@ -85,20 +91,11 @@ public:
     }
 
     /// @return The left wheel's target motor speed, in RPM.
-    float getDesiredFlywheelSpeedLeft() const
-    {
-        return launchSpeedToFlywheelRpm(desiredLaunchSpeedLeft);
-    }
+    float getDesiredFlywheelSpeedLeft() const { return desiredRpmRampLeft.getTarget(); }
     /// @return The right wheel's target motor speed, in RPM.
-    float getDesiredFlywheelSpeedRight() const
-    {
-        return launchSpeedToFlywheelRpm(desiredLaunchSpeedRight);
-    }
+    float getDesiredFlywheelSpeedRight() const { return desiredRpmRampRight.getTarget(); }
     /// @return The lower wheel's target motor speed, in RPM.
-    float getDesiredFlywheelSpeedDown() const
-    {
-        return launchSpeedToFlywheelRpm(desiredLaunchSpeedDown);
-    }
+    float getDesiredFlywheelSpeedDown() const { return desiredRpmRampDown.getTarget(); }
 
     /// @return The target motor speed averaged across all three wheels, in RPM.
     float getDesiredFlywheelSpeed() const override
