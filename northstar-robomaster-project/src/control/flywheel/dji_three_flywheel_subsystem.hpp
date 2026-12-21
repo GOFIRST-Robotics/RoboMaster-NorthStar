@@ -91,20 +91,11 @@ public:
     }
 
     /// @return The left wheel's target motor speed, in RPM.
-    float getDesiredFlywheelSpeedLeft() const
-    {
-        return launchSpeedToFlywheelRpm(desiredLaunchSpeedLeft);
-    }
+    float getDesiredFlywheelSpeedLeft() const { return desiredRpmRampLeft.getTarget(); }
     /// @return The right wheel's target motor speed, in RPM.
-    float getDesiredFlywheelSpeedRight() const
-    {
-        return launchSpeedToFlywheelRpm(desiredLaunchSpeedRight);
-    }
+    float getDesiredFlywheelSpeedRight() const { return desiredRpmRampRight.getTarget(); }
     /// @return The lower wheel's target motor speed, in RPM.
-    float getDesiredFlywheelSpeedDown() const
-    {
-        return launchSpeedToFlywheelRpm(desiredLaunchSpeedDown);
-    }
+    float getDesiredFlywheelSpeedDown() const { return desiredRpmRampDown.getTarget(); }
 
     /// @return The target motor speed averaged across all three wheels, in RPM.
     float getDesiredFlywheelSpeed() const override
